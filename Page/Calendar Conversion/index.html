@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【星曦向荣】日历装换</title>
+    <script src="./calendar.js"></script>
+    <style>
+        body {
+            background-color: antiquewhite;
+        }
+        
+        .content {
+            text-align: center;
+        }
+        
+        .input {
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .input #submit {
+            font-size: 18px;
+        }
+        
+        #result {
+            width: auto;
+            display: inline-block;
+            font-size: 16px;
+            color: forestgreen;
+            text-align: start;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <h2>公历(阳历)与农历的相互转换</h2>
+        <div class="input">
+            <p>
+                <span id="tips">公历日期：</span><input type="date" onchange="input_date_change(this)" class="input_num" id="time" placeholder="日期">
+            </p>
+            <p>
+                <input type="radio" class="radio" onchange="input_radio_change(this)" name="type" value="1" checked>公转农
+                <input type="radio" class="radio" onchange="input_radio_change(this)" name="type" value="2">农转公
+            </p>
+            <p>
+                <input type="button" id="submit" onclick="btn_submit_click()" value="转  换" disabled>
+            </p>
+        </div>
+        <div id="result"></div>
+    </div>
+    <script>
+        var arrDate = [];
+        var type = '1';
+        var result = document.getElementById("result");
+
+        function input_date_change(e) {
+            var date = e.value;
+            var submit = document.getElementById("submit");
+            if (date.length > 0) {
+                submit.disabled = false;
+                arrDate = date.split("-");
+                // console.log(arr);
+                result.innerHTML = "";
+            } else {
+                submit.disabled = true;
+            }
+        }
+
+        function input_radio_change(e) {
+            type = e.value;
+            // console.log(type);
+            var tips = document.getElementById("tips");
+            if (type == "1") {
+                tips.innerText = "公历日期：";
+            } else if (type == "2") {
+                tips.innerText = "农历日期：";
+            }
+        }
+
+        function btn_submit_click() {
+            if (arrDate.length = 3) {
+                var d = null;
+                if (type == '1') {
+                    d = calendar.solar2lunar(arrDate[0], arrDate[1], arrDate[2]);
+                } else if (type == '2') {
+                    d = calendar.lunar2solar(arrDate[0], arrDate[1], arrDate[2]);
+                }
+                // console.log(d);
+                if (d != null) {
+                    var h = '';
+                    h = "公历日期：" + d.date;
+                    h += "<br>农历日期：" + d.lunarDate;
+                    h += "<br>农历：" + d.IMonthCn + " " + d.IDayCn;
+                    h += "<br>星期：" + d.ncWeek;
+                    h += "<br>生肖：" + d.Animal;
+                    h += "<br>星座：" + d.astro;
+                    h += "<br>生辰八字：" + d.gzYear + "年 " + d.gzMonth + "月 " + d.gzDay + "日";
+                    h += "<br>节气：";
+                    h += d.isTerm == true ? d.Term : "无";
+                    h += "<br>公历节日：";
+                    h += d.festival == null ? '无' : d.festival;
+                    h += "<br>农历节日：";
+                    h += d.lunarFestival == null ? '无' : d.lunarFestival;
+                    h += "<br>天干地支-年：" + d.gzYear;
+                    h += "<br>天干地支-月：" + d.gzMonth;
+                    h += "<br>天干地支-日：" + d.gzDay;
+                    h += "<br>是否闰月：";
+                    h += d.isLeap == true ? "是" : "否";
+                    h += "<br>是否今天：";
+                    h += d.isToday == true ? "是" : "否";
+
+                    result.innerHTML = h;
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

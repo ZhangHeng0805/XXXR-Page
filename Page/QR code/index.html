@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【星曦向荣】二维码生成</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <script src="js/jquery-1.11.0.min.js"></script>
+    <script src="js/artqrcode.js"></script>
+    <script src="js/easy.qrcode.js"></script>
+
+    <script src="js/init.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="input-element">
+            <label for="input">请输入二维码内容：</label>
+            <input type="text" id="input" name="input">
+        </div>
+        <div style="margin-top: 8px;">
+            <select id="style_select">
+                <option value="1" title="彩色样式">样式1</option>
+                <option value="2" title="默认黑白像素格样式" selected>样式2</option>
+                <option value="3" title="自定义格式二维码">样式3</option>
+            </select>
+        </div>
+        <div style="margin-top: 8px;">
+            <button style="float: left;background-color: aquamarine;border-radius: 5px;" onclick="generate()">生成</button>
+            <button style="float: right; background-color: darkgrey;border-radius: 5px;" onclick="clear_qr()">清除</button>
+        </div>
+        <br>
+        <div class="loader loader-1" hidden>
+            <div class="loader-outter"></div>
+            <div class="loader-inner"></div>
+        </div><br>
+        <div id="qrcode">
+        </div>
+    </div>
+
+    <script>
+        $('select').width($('.container').width());
+        $('.input-element input').focusin(function() {
+            $(this).parent().addClass('active');
+        });
+        $('.input-element input').blur(function() {
+            if (!$(this).val().length > 0) {
+                $(this).parent().removeClass('active');
+            }
+        });
+    </script>
+    <div id="qrcode_js"></div>
+
+</body>
+
+</html>
